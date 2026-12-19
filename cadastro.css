@@ -61,24 +61,31 @@ input[type="submit"] {
     border-radius: 6px;
     font-size: 16px;
     cursor: pointer;
+    transition: background-color 0.3s, transform 0.3s;
 }
 
+input[type="submit"]:hover {
+    background-color: #5568d3;
+    transform: scale(1.05);
+}
 /* Estilo para o botão de Limpar */
 
 input[type="reset"] {
     width: 100%;
     padding: 12px;
-    background-color: #a72d2d;
+    margin-bottom: 10px;
+    background-color: #a01b1b;
     color: white;
     border: none;
     border-radius: 6px;
     font-size: 16px;
     cursor: pointer;
+    transition: background-color 0.3s, transform 0.3s;
 }
 
-
-input[type="submit"]:hover {
-    background-color: #5568d3;
+input[type="reset"]:hover {
+    background-color: #c52525;
+    transform: scale(1.05);
 }
 
 /* Butão de Login */
@@ -87,17 +94,18 @@ input[type="submit"]:hover {
     display: block;
     width: 100%;
     padding: 12px;
+    background-color:rgb(25, 128, 0);
     box-sizing: border-box;
     text-align: center;
     text-decoration: none;
-    color: rgb(139, 216, 119);
-    border: 1px solid  rgb(139, 216, 119);
+    color: rgb(255, 255, 255);
     border-radius: 6px;
     font-size: 16px;
+    transition: background-color 0.3s, transform 0.3s;
 }
 
 .Button-Login:hover {
-    background-color:rgb(139, 216, 119);
-    color: white;
+    transform: scale(1.05);
+    background-color: rgb(41, 177, 0);
 }
 
