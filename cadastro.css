@@ -1,0 +1,103 @@
+body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    min-height: 100vh;
+    margin: 0;
+    display: flex;
+    justify-content: flex-end;
+}
+
+form {
+    background-color: white;
+    width: 45%;
+    min-height: 100vh;
+    padding: 30px 80px;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+form br {
+    display: none;
+}
+
+label {
+    display: block;
+    margin-bottom: 6px;
+    font-weight: bold;
+    color: #333;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="password"] {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 18px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 15px;
+    box-sizing: border-box;
+}
+
+input[type="text"]:focus,
+input[type="email"]:focus,
+input[type="password"]:focus {
+    outline: none;
+    border-color: #667eea;
+    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.25);
+}
+
+/* Estilo para o botão de Enviar */
+
+input[type="submit"] {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 10px;
+    background-color: #667eea;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+/* Estilo para o botão de Limpar */
+
+input[type="reset"] {
+    width: 100%;
+    padding: 12px;
+    background-color: #a72d2d;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+
+input[type="submit"]:hover {
+    background-color: #5568d3;
+}
+
+/* Butão de Login */
+
+.Button-Login {
+    display: block;
+    width: 100%;
+    padding: 12px;
+    box-sizing: border-box;
+    text-align: center;
+    text-decoration: none;
+    color: rgb(139, 216, 119);
+    border: 1px solid  rgb(139, 216, 119);
+    border-radius: 6px;
+    font-size: 16px;
+}
+
+.Button-Login:hover {
+    background-color:rgb(139, 216, 119);
+    color: white;
+}
+
