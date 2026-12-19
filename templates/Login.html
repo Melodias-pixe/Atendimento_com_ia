@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Login</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='fonts/fontes.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles/cores.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles/Login.css') }}">
+</head>
+<body>
+    <form action="/login" method="POST">
+        <label for="nome">Nome:</label>
+        <input type="text" id="nome" name="nome" required><br><br>
+
+        <label for="senha">Senha:</label>
+        <input type="password" id="senha" name="senha" required><br><br>
+
+        <input type="submit" value="Login">
+        
+        <input type="reset" value="Limpar">
+
+        <p style="color: white;">Não tem uma conta? <a href="/cadastro">Cadastre-se</a></p>
+    </form>
+</body>
+</html>

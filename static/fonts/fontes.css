@@ -1,0 +1,10 @@
+@font-face {
+    font-family: 'Archivo Black';
+    src: url('ArchivoBlack-Regular.ttf') format('truetype');
+    font-weight: 400;
+    font-display: swap;
+}
+
+:root {
+    --fonte-principal: 'Archivo Black', 'Helvetica Neue', Arial, sans-serif;
+}
