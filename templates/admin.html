@@ -1,9 +1,223 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-br">
 <head>
-
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='fonts/fontes.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles/cores.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles/admin.css') }}">
 </head>
 <body>
-    <h1>Hello world!</h1>
+    <aside class="sidebar">
+        <h1 class="brand">Dashboard</h1>
+        <nav class="nav" role="tablist">
+            <button role="tab" data-tab="geral" class="active">Análise geral</button>
+            <button role="tab" data-tab="atendimento">Atendimento ao usuário</button>
+            <button role="tab" data-tab="curriculos">Análise de currículos</button>
+        </nav>
+        <a class="back" href="/home">Voltar ao site</a>
+    </aside>
+
+    <main class="main">
+        <!-- ===== Aba 1: Análise geral ===== -->
+        <section class="panel active" id="geral" role="tabpanel">
+            <h2>Análise geral</h2>
+            <p class="sub">Resumo dos últimos 7 dias.</p>
+
+            <div class="grid kpis">
+                <div class="card kpi"><strong>12.480</strong><span>Pessoas que acessaram o site</span><small>+8% em relação à semana passada</small></div>
+                <div class="card kpi"><strong id="kpi-rec">0</strong><span>Reclamações em aberto</span><small>Veja na aba Atendimento</small></div>
+                <div class="card kpi"><strong id="kpi-cv">0</strong><span>Currículos para ler</span><small>Veja na aba Currículos</small></div>
+                <div class="card kpi"><strong>94</strong><span>Novos cadastros</span><small>+12 desde ontem</small></div>
+            </div>
+
+            <div class="grid g-2">
+                <div class="card"><h3>Acessos por dia</h3><div class="chart"><canvas id="c-visitas"></canvas></div></div>
+                <div class="card"><h3>Reclamações por status</h3><div class="chart"><canvas id="c-status"></canvas></div></div>
+            </div>
+
+            <div class="grid g-3">
+                <div class="card"><h3>Currículos por vaga</h3><div class="chart"><canvas id="c-vagas"></canvas></div></div>
+                <div class="card">
+                    <h3>Páginas mais acessadas</h3>
+                    <ul class="bars">
+                        <li>Início<div class="track"><div class="fill" style="width:92%"></div></div>5.120</li>
+                        <li>Cadastro<div class="track"><div class="fill" style="width:61%"></div></div>3.390</li>
+                        <li>Login<div class="track"><div class="fill" style="width:48%"></div></div>2.640</li>
+                        <li>Vagas<div class="track"><div class="fill" style="width:27%"></div></div>1.330</li>
+                    </ul>
+                </div>
+                <div class="card kpi">
+                    <h3>Atendimento</h3>
+                    <strong>2h 10min</strong><span>Tempo médio de primeira resposta</span>
+                    <small>Satisfação dos usuários: 4,7 de 5</small>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== Aba 2: Atendimento ao usuário ===== -->
+        <section class="panel" id="atendimento" role="tabpanel">
+            <h2>Atendimento ao usuário</h2>
+            <p class="sub">Reclamações e dúvidas enviadas pelos usuários.</p>
+            <div class="chips" data-for="tickets">
+                <button class="chip active" data-f="todas">Todas</button>
+                <button class="chip" data-f="aberta">Abertas</button>
+                <button class="chip" data-f="andamento">Em andamento</button>
+                <button class="chip" data-f="resolvida">Resolvidas</button>
+            </div>
+            <div class="card table-wrap">
+                <table>
+                    <thead><tr><th>Usuário</th><th>Assunto</th><th>Status</th><th>Ação</th></tr></thead>
+                    <tbody id="tickets"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- ===== Aba 3: Análise de currículos ===== -->
+        <section class="panel" id="curriculos" role="tabpanel">
+            <h2>Análise de currículos</h2>
+            <p class="sub">Currículos recebidos pelo site.</p>
+            <div class="chips" data-for="cvs">
+                <button class="chip active" data-f="novos">Para ler</button>
+                <button class="chip" data-f="lidos">Já lidos</button>
+                <button class="chip" data-f="todos">Todos</button>
+            </div>
+            <div class="cv-list" id="cvs"></div>
+        </section>
+    </main>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+    <script>
+    // ===== DADOS DE EXEMPLO: troque pelos dados reais vindos do Flask/banco =====
+    const tickets = [
+        {u: 'Ana Souza', a: 'Não consigo redefinir minha senha', s: 'aberta'},
+        {u: 'Carlos Lima', a: 'Cadastro não confirma o e-mail', s: 'aberta'},
+        {u: 'Marina Alves', a: 'Erro ao enviar currículo', s: 'andamento'},
+        {u: 'Paulo Reis', a: 'Quero excluir minha conta', s: 'andamento'},
+        {u: 'Julia Prado', a: 'Página de login não carrega', s: 'resolvida'},
+        {u: 'Rafael Dias', a: 'Dúvida sobre as vagas abertas', s: 'resolvida'}
+    ];
+    const cvs = [
+        {n: 'Bruno Lima', v: 'Desenvolvedor', d: '19/12', lido: false},
+        {n: 'Camila Rocha', v: 'Designer', d: '19/12', lido: false},
+        {n: 'Diego Martins', v: 'Suporte', d: '18/12', lido: false},
+        {n: 'Elisa Torres', v: 'Marketing', d: '17/12', lido: true},
+        {n: 'Fábio Nunes', v: 'Desenvolvedor', d: '16/12', lido: true}
+    ];
+    const rotulo = {aberta: 'Aberta', andamento: 'Em andamento', resolvida: 'Resolvida'};
+    const proximo = {aberta: ['andamento', 'Iniciar'], andamento: ['resolvida', 'Resolver']};
+    let fTicket = 'todas', fCv = 'novos', chartStatus;
+
+    // ===== Abas =====
+    function abrir(id) {
+        if (!document.getElementById(id)) id = 'geral';
+        document.querySelectorAll('.panel').forEach(p => p.classList.toggle('active', p.id === id));
+        document.querySelectorAll('.nav button').forEach(b => b.classList.toggle('active', b.dataset.tab === id));
+    }
+    document.querySelectorAll('.nav button').forEach(b => b.addEventListener('click', () => {
+        abrir(b.dataset.tab);
+        history.replaceState(null, '', '#' + b.dataset.tab);
+    }));
+    abrir(location.hash.slice(1));
+
+    // ===== Atendimento =====
+    function desenharTickets() {
+        const lista = tickets.filter(t => fTicket === 'todas' || t.s === fTicket);
+        document.getElementById('tickets').innerHTML = lista.length ? lista.map(t => {
+            const i = tickets.indexOf(t), p = proximo[t.s];
+            return `<tr><td>${t.u}</td><td>${t.a}</td>
+                <td><span class="badge ${t.s}">${rotulo[t.s]}</span></td>
+                <td>${p ? `<button class="btn" data-i="${i}">${p[1]}</button>` : 'Concluída'}</td></tr>`;
+        }).join('') : '<tr><td colspan="4" class="vazio">Nenhuma reclamação neste filtro.</td></tr>';
+    }
+    document.getElementById('tickets').addEventListener('click', e => {
+        const b = e.target.closest('button[data-i]');
+        if (!b) return;
+        const t = tickets[b.dataset.i];
+        t.s = proximo[t.s][0];
+        atualizar();
+    });
+
+    // ===== Currículos =====
+    function desenharCvs() {
+        const lista = cvs.filter(c => fCv === 'todos' || (fCv === 'lidos') === c.lido);
+        document.getElementById('cvs').innerHTML = lista.length ? lista.map(c => `
+            <div class="cv"><div class="avatar">${c.n[0]}</div>
+            <div class="cv-info"><b>${c.n}</b><span>Vaga: ${c.v}, enviado em ${c.d}</span></div>
+            ${c.lido ? '<span class="badge resolvida">Lido</span>' : `<button class="btn" data-n="${cvs.indexOf(c)}">Marcar como lido</button>`}</div>`
+        ).join('') : '<div class="card vazio">Nenhum currículo neste filtro.</div>';
+    }
+    document.getElementById('cvs').addEventListener('click', e => {
+        const b = e.target.closest('button[data-n]');
+        if (!b) return;
+        cvs[b.dataset.n].lido = true;
+        atualizar();
+    });
+
+    // ===== Filtros =====
+    document.querySelectorAll('.chips').forEach(grupo => grupo.addEventListener('click', e => {
+        const c = e.target.closest('.chip');
+        if (!c) return;
+        grupo.querySelectorAll('.chip').forEach(x => x.classList.toggle('active', x === c));
+        if (grupo.dataset.for === 'tickets') fTicket = c.dataset.f; else fCv = c.dataset.f;
+        atualizar();
+    }));
+
+    // ===== Atualiza tela e números =====
+    function atualizar() {
+        desenharTickets();
+        desenharCvs();
+        document.getElementById('kpi-rec').textContent = tickets.filter(t => t.s !== 'resolvida').length;
+        document.getElementById('kpi-cv').textContent = cvs.filter(c => !c.lido).length;
+        if (chartStatus) {
+            chartStatus.data.datasets[0].data = ['aberta', 'andamento', 'resolvida'].map(s => tickets.filter(t => t.s === s).length);
+            chartStatus.update();
+        }
+    }
+
+    // ===== Gráficos (cores e fonte vêm do seu CSS) =====
+    document.fonts.ready.then(() => {
+        const css = getComputedStyle(document.documentElement);
+        const cor = n => css.getPropertyValue(n).trim();
+        Chart.defaults.font.family = cor('--fonte-principal');
+        Chart.defaults.color = cor('--cor-texto');
+        Chart.defaults.borderColor = 'rgba(255,255,255,.12)';
+        Chart.defaults.maintainAspectRatio = false;
+
+        new Chart(document.getElementById('c-visitas'), {
+            type: 'line',
+            data: {
+                labels: ['Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb', 'Dom'],
+                datasets: [{label: 'Acessos', data: [1320, 1480, 1390, 1710, 1980, 2240, 1960],
+                    borderColor: cor('--cor-principal-escura'), backgroundColor: cor('--cor-principal-escura') + '33',
+                    fill: true, tension: .4, pointRadius: 4, pointBackgroundColor: cor('--cor-vinho')}]
+            },
+            options: {plugins: {legend: {display: false}}}
+        });
+
+        chartStatus = new Chart(document.getElementById('c-status'), {
+            type: 'doughnut',
+            data: {
+                labels: ['Abertas', 'Em andamento', 'Resolvidas'],
+                datasets: [{data: [0, 0, 0], borderWidth: 0,
+                    backgroundColor: [cor('--cor-principal-escura'), cor('--cor-vinho'), cor('--cor-secundaria')]}]
+            },
+            options: {cutout: '68%', plugins: {legend: {position: 'bottom'}}}
+        });
+
+        new Chart(document.getElementById('c-vagas'), {
+            type: 'bar',
+            data: {
+                labels: ['Dev', 'Design', 'Suporte', 'Marketing'],
+                datasets: [{label: 'Currículos', data: [11, 7, 5, 4], backgroundColor: cor('--cor-vinho'), borderRadius: 8}]
+            },
+            options: {plugins: {legend: {display: false}}}
+        });
+
+        atualizar();
+    });
+    atualizar();
+    </script>
 </body>
 </html>

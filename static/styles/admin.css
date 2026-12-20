@@ -1,0 +1,196 @@
+/* admin.css - usa as variáveis de cores.css e fontes.css (não redefina aqui) */
+* { box-sizing: border-box; margin: 0; }
+
+body {
+    font-family: var(--fonte-principal);
+    font-weight: 400;
+    color: var(--cor-texto);
+    background: var(--cor-fundo);
+    min-height: 100vh;
+    display: flex;
+}
+
+button { font-family: inherit; font-weight: 400; }
+:focus-visible { outline: 2px solid var(--cor-principal-escura); outline-offset: 2px; }
+
+/* ---------- Menu lateral ---------- */
+.sidebar {
+    width: 260px;
+    flex-shrink: 0;
+    height: 100vh;
+    position: sticky;
+    top: 0;
+    padding: 28px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+    background: var(--cor-fundo);
+    border-right: 1px solid color-mix(in srgb, var(--cor-principal-escura) 30%, transparent);
+}
+
+.brand {
+    font-size: 28px;
+    padding: 0 12px;
+    color: var(--cor-principal-escura);
+}
+
+.nav { display: flex; flex-direction: column; gap: 6px; }
+
+.nav button {
+    text-align: left;
+    padding: 14px 16px;
+    font-size: 15px;
+    color: var(--cor-texto);
+    background: transparent;
+    border: 0;
+    border-left: 3px solid transparent;
+    border-radius: 0 10px 10px 0;
+    cursor: pointer;
+    opacity: .7;
+    transition: background .25s, opacity .25s, transform .25s;
+}
+
+.nav button:hover {
+    opacity: 1;
+    background: color-mix(in srgb, var(--cor-vinho) 16%, transparent);
+    transform: translateX(4px);
+}
+
+.nav button.active {
+    opacity: 1;
+    color: var(--cor-fundo);
+    background: var(--cor-vinho);
+    border-left-color: var(--cor-principal-escura);
+}
+
+.back {
+    margin-top: auto;
+    padding: 12px;
+    font-size: 14px;
+    color: var(--cor-texto);
+    opacity: .6;
+    text-decoration: none;
+}
+.back:hover { opacity: 1; color: var(--cor-principal-escura); }
+
+/* ---------- Área principal ---------- */
+.main {
+    flex: 1;
+    min-width: 0;
+    padding: 36px 40px 48px;
+    background: linear-gradient(150deg,
+        color-mix(in srgb, var(--cor-terciaria) 70%, var(--cor-fundo)) 0%,
+        color-mix(in srgb, var(--cor-terciaria) 22%, var(--cor-fundo)) 60%,
+        var(--cor-fundo) 100%);
+}
+
+.panel { display: none; }
+.panel.active { display: block; animation: entrar .3s ease; }
+@keyframes entrar { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+.panel > h2 { font-size: 36px; margin-bottom: 6px; }
+.sub { opacity: .65; font-size: 15px; margin-bottom: 28px; }
+
+.card {
+    background: rgba(0, 0, 0, .42);
+    border: 1px solid color-mix(in srgb, var(--cor-principal-escura) 28%, transparent);
+    border-radius: 16px;
+    padding: 22px;
+    backdrop-filter: blur(6px);
+}
+.card h3 { font-size: 17px; margin-bottom: 16px; }
+
+.grid { display: grid; gap: 18px; margin-bottom: 18px; }
+.kpis { grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); }
+.g-2 { grid-template-columns: 2fr 1fr; }
+.g-3 { grid-template-columns: 1fr 1fr 1fr; }
+
+.kpi strong { display: block; font-size: 40px; font-weight: 400; color: var(--cor-principal-escura); }
+.kpi span { font-size: 14px; opacity: .75; }
+.kpi small { display: block; margin-top: 10px; font-size: 13px; color: var(--cor-vinho); }
+
+.chart { position: relative; height: 260px; }
+
+/* barras simples (páginas mais acessadas) */
+.bars { list-style: none; padding: 0; display: grid; gap: 14px; }
+.bars li { display: grid; grid-template-columns: 90px 1fr 56px; gap: 12px; align-items: center; font-size: 14px; }
+.track { height: 10px; border-radius: 999px; background: rgba(255, 255, 255, .12); overflow: hidden; }
+.fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--cor-secundaria), var(--cor-principal-escura)); }
+
+/* ---------- Filtros e botões ---------- */
+.chips { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 18px; }
+.chip {
+    padding: 9px 18px;
+    font-size: 14px;
+    color: var(--cor-texto);
+    background: transparent;
+    border: 1px solid color-mix(in srgb, var(--cor-texto) 35%, transparent);
+    border-radius: 999px;
+    cursor: pointer;
+    transition: background .25s, color .25s;
+}
+.chip:hover { border-color: var(--cor-vinho); }
+.chip.active { background: var(--cor-vinho); color: var(--cor-fundo); border-color: var(--cor-vinho); }
+
+.btn {
+    padding: 10px 18px;
+    font-size: 14px;
+    color: var(--cor-fundo);
+    background: var(--cor-vinho);
+    border: 0;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: background .25s, transform .25s;
+}
+.btn:hover { background: var(--cor-vinho-escuro); transform: scale(1.05); }
+
+/* ---------- Tabela de atendimento ---------- */
+.table-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 15px; }
+th { text-align: left; font-weight: 400; font-size: 13px; opacity: .6; padding: 0 14px 12px; }
+td { padding: 14px; border-top: 1px solid rgba(255, 255, 255, .1); vertical-align: middle; }
+tbody tr:hover { background: rgba(255, 255, 255, .04); }
+
+.badge { display: inline-block; padding: 5px 14px; font-size: 13px; border-radius: 999px; white-space: nowrap; }
+.badge.aberta { background: var(--cor-principal-escura); color: var(--cor-fundo); }
+.badge.andamento { background: var(--cor-vinho); color: var(--cor-fundo); }
+.badge.resolvida { border: 1px solid var(--cor-texto); color: var(--cor-texto); }
+
+/* ---------- Currículos ---------- */
+.cv-list { display: grid; gap: 12px; }
+.cv {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 16px 20px;
+    background: rgba(0, 0, 0, .42);
+    border: 1px solid color-mix(in srgb, var(--cor-principal-escura) 22%, transparent);
+    border-radius: 14px;
+}
+.avatar {
+    width: 44px; height: 44px; flex-shrink: 0;
+    display: grid; place-items: center;
+    border-radius: 50%;
+    font-size: 18px;
+    background: var(--cor-principal-escura);
+    color: var(--cor-fundo);
+}
+.cv-info { flex: 1; min-width: 0; }
+.cv-info b { display: block; font-weight: 400; font-size: 16px; }
+.cv-info span { font-size: 13px; opacity: .65; }
+.vazio { padding: 28px; text-align: center; opacity: .65; }
+
+/* ---------- Responsivo ---------- */
+@media (max-width: 900px) {
+    body { flex-direction: column; }
+    .sidebar { width: 100%; height: auto; position: static; flex-direction: row; flex-wrap: wrap; align-items: center; gap: 12px; padding: 16px; }
+    .nav { flex-direction: row; flex-wrap: wrap; }
+    .nav button { border-left: 0; border-radius: 10px; }
+    .back { margin: 0 0 0 auto; }
+    .main { padding: 24px 18px 40px; }
+    .g-2, .g-3 { grid-template-columns: 1fr; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    * { animation: none !important; transition: none !important; }
+}
