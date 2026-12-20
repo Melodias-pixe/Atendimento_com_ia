@@ -14,10 +14,13 @@ def index():
 @app.route("/cadastro", methods=["GET", "POST"])
 def cadastro():
     if request.method == "POST":
+        #get the form data in variables
         nome = request.form["nome"]
         email = request.form["email"]
         senha = request.form["senha"]
 
+
+        #create senha_hash using generate_password_hash
         senha_hash = generate_password_hash(senha)
 
         try:
@@ -46,6 +49,7 @@ def login():
             cursor = conn.execute("""
                 SELECT id, nome, senha_hash FROM usuarios WHERE nome = ?
             """, (nome,))
+            # first line verifies if the user exists, second line checks if the password is correct
             user = cursor.fetchone()
 
         if user and check_password_hash(user[2], senha):
