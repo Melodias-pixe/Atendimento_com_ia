@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="pt-br">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <title>Login</title>
@@ -9,17 +9,19 @@
 </head>
 <body>
     <form action="/login" method="POST">
-        <label for="nome">Nome:</label>
-        <input type="text" id="nome" name="nome" required><br><br>
+        <label for="name">Username:</label>
+        <input type="text" id="name" name="name" required><br><br>
 
-        <label for="senha">Senha:</label>
-        <input type="password" id="senha" name="senha" required><br><br>
+        <label for="password">Password:</label>
+        <input type="password" id="password" name="password" required><br><br>
+
+        <p style="color: rgb(138, 2, 2);">{{ error }}</p>
 
         <input type="submit" value="Login">
         
-        <input type="reset" value="Limpar">
+        <input type="reset" value="Clear">
 
-        <p style="color: white;">Não tem uma conta? <a href="/cadastro">Cadastre-se</a></p>
+        <p style="color: white;"> Don't have an account? <a href="/cadastro">Sign up</a></p>
     </form>
 </body>
 </html>
