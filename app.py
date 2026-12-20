@@ -3,11 +3,18 @@ from werkzeug.security import check_password_hash, generate_password_hash
 from functools import wraps
 
 import os
-import sqlite3
+import mysql.connector
 
 app = Flask(__name__)
 app.secret_key = os.environ["SECRET_KEY"]  #set the secret key for session management
 
+def conectar():
+    return mysql.connector.connect(
+        host="localhost",
+        user="root",
+        password=os.environ["DB_PASSWORD"],
+        database="usuarios"
+    )
 
 #decorator: only lets admins open the route
 def admin_required(view):
@@ -16,10 +23,10 @@ def admin_required(view):
         uid = session.get("user_id")
         if uid is None:
             return redirect("/login")
-        with sqlite3.connect("dados.db") as conn:
-            row = conn.execute(
-                "SELECT is_admin FROM usuarios WHERE id = ?", (uid,)
-            ).fetchone()
+        with conectar() as conn:
+            cursor = conn.cursor()
+            cursor.execute("SELECT is_admin FROM clientes WHERE id = %s", (uid,))
+            row = cursor.fetchone()
         if not row or not row[0]:
             abort(403)
         return view(*args, **kwargs)
@@ -52,12 +59,14 @@ def cadastro():
         password_hash = generate_password_hash(password)
 
         try:
-            with sqlite3.connect("dados.db") as conn:
-                conn.execute("""
-                    INSERT INTO usuarios (name, email, password_hash)
-                    VALUES (?, ?, ?)
+            with conectar() as conn:
+                cursor = conn.cursor()
+                cursor.execute("""
+                    INSERT INTO clientes (nome, email, password_hash)
+                    VALUES (%s, %s, %s)
                 """, (name, email, password_hash))
-        except sqlite3.IntegrityError:
+                conn.commit()
+        except mysql.connector.IntegrityError:
             return render_template("Cadastro.html", error="Username or Email already registered.")
 
         return redirect("/login")
@@ -73,9 +82,10 @@ def login():
         name = request.form["name"]
         password = request.form["password"]
 
-        with sqlite3.connect("dados.db") as conn:
-            cursor = conn.execute("""
-                SELECT id, name, password_hash, is_admin FROM usuarios WHERE name = ?
+        with conectar() as conn:
+            cursor = conn.cursor()
+            cursor.execute("""
+                SELECT id, nome, password_hash, is_admin FROM clientes WHERE nome = %s
             """, (name,))
             user = cursor.fetchone()
 
@@ -97,32 +107,20 @@ def admin():
     return render_template("admin.html")
 
 
-#table creation
-def criar_tabela():
-    with sqlite3.connect("dados.db") as conn:
-        conn.execute("""
-            CREATE TABLE IF NOT EXISTS usuarios (
-                id INTEGER PRIMARY KEY AUTOINCREMENT,
-                name VARCHAR(100) NOT NULL UNIQUE CHECK (length(name) <= 100),
-                email VARCHAR(100) NOT NULL UNIQUE,
-                password_hash TEXT NOT NULL,
-                is_admin INTEGER NOT NULL DEFAULT 0
-            )
-        """)
-
 def promover_admin():
     admin_name = os.getenv("ADMIN_NAME")
     if not admin_name:
         return
-    with sqlite3.connect("dados.db") as conn:
-        conn.execute(
-            "UPDATE usuarios SET is_admin = 1 WHERE name = ?",
-            (admin_name,),
+    with conectar() as conn:
+        cursor = conn.cursor()
+        cursor.execute(
+            "UPDATE clientes SET is_admin = 1 WHERE nome = %s",
+            (admin_name,)
         )
+        conn.commit()
 
 
 if __name__ == "__main__":
     #run the app in debug mode, final all time
-    criar_tabela()
     promover_admin()
     app.run(debug=True)
