@@ -26,13 +26,18 @@ from datetime import datetime, timedelta, timezone
 import os
 import jwt
 import mysql.connector
+from dotenv import load_dotenv
+
+load_dotenv()
 
 app = Flask(__name__)
 
 
 # configs
 
-SECRET_KEY = os.environ["SECRET_KEY"]
+SECRET_KEY = os.getenv("SECRET_KEY")
+DB_PASSWORD = os.getenv("DB_PASSWORD") # password is required; if not set, the app will crash on startup
+
 
 ALGORITMO = "HS256"                     # token algorithm (HMAC-SHA256)
 TOKEN_HORAS = 1                         # token value in hours (1 hour = 3600 seconds)
