@@ -10,12 +10,12 @@ from db import buscar_um
 load_dotenv()
 
 
-SECRET_KEY = os.environ["SECRET_KEY"]    
+SECRET_KEY = os.environ["SECRET_KEY"]
 DB_SEARCH_ADM = os.environ["DB_SEARCH_ADM"]
 
 ALGORITMO = "HS256"
 TOKEN_HORAS = 1
-COOKIE_NOME = "token_navegator"          
+COOKIE_NOME = "token_navegator"
 COOKIE_SECURE = os.getenv("COOKIE_SECURE") == "1"
 
 
@@ -51,11 +51,20 @@ def identificar_usuario():
     except (KeyError, ValueError):
         return None, "invalido"
 
+    # expected columns from DB_SEARCH_ADM: (id, name, admin, active)
     linha = buscar_um(DB_SEARCH_ADM, (user_id,))
     if linha is None:
         return None, "usuario_inexistente"
 
-    return {"id": linha[0], "nome": linha[1], "is_admin": bool(linha[2])}, None
+    if not bool(linha[3]):
+        return None, "inativo"
+
+    return {
+        "id": linha[0],
+        "name": linha[1],
+        "is_admin": bool(linha[2]),
+        "active": bool(linha[3]),
+    }, None
 
 
 def login_required(view):

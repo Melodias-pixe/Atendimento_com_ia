@@ -43,17 +43,17 @@ def cadastro():
             return render_template(
                 "Cadastro.html", digitos="Password must be at least 8 characters long."
             )
-            
 
         # never store the plain password: the hash cannot be reversed
         password_hash = generate_password_hash(password)
 
         try:
+            # inserts (name, email, password_hash) with default admin=False, active=True
             executar(DB_INSERT_CLIENTE, (name, email, password_hash))
         except mysql.connector.IntegrityError:
-            # name and email are UNIQUE in the table
+            # email is UNIQUE in the table
             return render_template(
-                "Cadastro.html", error="Username or Email already registered."
+                "Cadastro.html", error="Email already registered."
             )
 
         return redirect(url_for("auth.login"))
@@ -67,12 +67,21 @@ def login():
         name = request.form["name"]
         password = request.form["password"]
 
+        # expected columns from DB_SEARCH_CLIENTE: (id, name, password_hash, admin, active)
         linha = buscar_um(DB_SEARCH_CLIENTE, (name,))
 
         # same message for "user does not exist" and "wrong password", so
         # attackers cannot discover which names are registered
         if linha and check_password_hash(linha[2], password):
-            usuario = {"id": linha[0], "nome": linha[1], "is_admin": bool(linha[3])}
+            if not bool(linha[4]):
+                return render_template("Login.html", error="This account is inactive.")
+
+            usuario = {
+                "id": linha[0],
+                "name": linha[1],
+                "is_admin": bool(linha[3]),
+                "active": bool(linha[4]),
+            }
 
             # redirect to the right page and hand the token over in a cookie
             resposta = redirect(destino_do_usuario(usuario))
