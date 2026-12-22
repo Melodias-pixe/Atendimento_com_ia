@@ -8,7 +8,7 @@
     <link rel="stylesheet" href="{{ url_for('static', filename='styles/cadastro.css') }}">  
 </head>
 <body>
-    <form action="/cadastro" method="POST">
+    <form action="{{ url_for('auth.cadastro') }}" method="POST">
         <label for="name">Username:</label>
         <input type="text" id="name" name="name" required><br><br>
 
@@ -24,7 +24,7 @@
         
         <input type="reset" value="Clear">
 
-        <a href="/login" class="Button-Login">Login</a>
+        <a href="{{ url_for('auth.login') }}" class="Button-Login">Login</a>
     </form>
 </body>
 </html>

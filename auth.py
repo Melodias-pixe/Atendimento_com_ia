@@ -4,7 +4,7 @@ from functools import wraps
 from datetime import datetime, timedelta, timezone
 
 from dotenv import load_dotenv
-from flask import request, redirect, abort, g
+from flask import request, redirect, abort, url_for, g
 
 from db import buscar_um
 
@@ -65,7 +65,7 @@ def login_required(view):
         usuario, motivo = identificar_usuario()
 
         if usuario is None:
-            destino = "/login?expirou=1" if motivo == "expirado" else "/login"
+            destino = url_for("auth.login", expirou=1) if motivo == "expirado" else url_for("auth.login")
             resposta = redirect(destino)
             if motivo != "ausente":
                 resposta.delete_cookie(COOKIE_NOME)   # clear the bad token
@@ -87,4 +87,4 @@ def admin_required(view):
 
 
 def destino_do_usuario(usuario):
-    return "/admin" if usuario["is_admin"] else "/home"
+    return url_for("admin.dashboard") if usuario["is_admin"] else url_for("auth.home")

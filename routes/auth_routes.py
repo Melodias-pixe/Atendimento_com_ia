@@ -1,7 +1,7 @@
 import os
 import mysql.connector
 from dotenv import load_dotenv
-from flask import Blueprint, render_template, request, redirect, g
+from flask import Blueprint, render_template, request, redirect, url_for, g
 from werkzeug.security import check_password_hash, generate_password_hash
 from db import buscar_um, executar
 from auth import (
@@ -14,7 +14,7 @@ load_dotenv()
 DB_INSERT_CLIENTE = os.environ["DB_INSERT_CLIENTE"]
 DB_SEARCH_CLIENTE = os.environ["DB_SEARCH_CLIENTE"]
 
-auth_bp = Blueprint("auth", __name__)
+auth_bp = Blueprint("auth", __name__, url_prefix="/routes")  # prefix for all routes in this blueprint
 
 
 @auth_bp.route("/")
@@ -56,7 +56,7 @@ def cadastro():
                 "Cadastro.html", error="Username or Email already registered."
             )
 
-        return redirect("/login")
+        return redirect(url_for("auth.login"))
 
     return render_template("Cadastro.html")
 
@@ -96,6 +96,6 @@ def login():
 @auth_bp.route("/logout")
 def logout():
     # logging out = deleting the cookie (the token itself lives until it expires)
-    resposta = redirect("/login")
+    resposta = redirect(url_for("auth.login"))
     resposta.delete_cookie(COOKIE_NOME)
     return resposta
