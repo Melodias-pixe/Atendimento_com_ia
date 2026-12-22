@@ -2,7 +2,6 @@ import os
 import jwt
 from functools import wraps
 from datetime import datetime, timedelta, timezone
-
 from dotenv import load_dotenv
 from flask import request, redirect, abort, url_for, g
 
