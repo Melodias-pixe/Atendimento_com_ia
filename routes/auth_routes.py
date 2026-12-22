@@ -39,6 +39,12 @@ def cadastro():
         email = request.form["email"]
         password = request.form["password"]
 
+        if len(password) < 8:
+            return render_template(
+                "Cadastro.html", digitos="Password must be at least 8 characters long."
+            )
+            
+
         # never store the plain password: the hash cannot be reversed
         password_hash = generate_password_hash(password)
 
