@@ -5,7 +5,7 @@ from datetime import datetime, timedelta, timezone
 from dotenv import load_dotenv
 from flask import request, redirect, abort, url_for, g
 
-from db import buscar_um
+from database.db import buscar_um
 
 load_dotenv()
 

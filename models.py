@@ -1,7 +1,7 @@
 from sqlalchemy import create_engine, Column, Integer, String, Boolean, ForeignKey
 from sqlalchemy.orm import declarative_base
 from sqlalchemy_utils.types import ChoiceType
-from db import conectar
+from database.db import conectar
 
 
 # Create the SQLAlchemy engine and base class

@@ -3,7 +3,7 @@ import mysql.connector
 from dotenv import load_dotenv
 from flask import Blueprint, render_template, request, redirect, url_for, g
 from werkzeug.security import check_password_hash, generate_password_hash
-from db import buscar_um, executar
+from database.db import buscar_um, executar
 from auth import (
     criar_token, identificar_usuario, login_required, destino_do_usuario,
     COOKIE_NOME, TOKEN_HORAS, COOKIE_SECURE,
