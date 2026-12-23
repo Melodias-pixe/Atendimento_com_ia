@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Login</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='fonts/fontes.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles/cores.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles/Login.css') }}">
+</head>
+<body>
+    <form action="{{ url_for('auth.login') }}" method="POST">
+        <label for="name">Username:</label>
+        <input type="text" id="name" name="name" required><br><br>
+
+        <label for="password">Password:</label>
+        <input type="password" id="password" name="password" required><br><br>
+
+        <p style="color: rgb(0, 18, 122)" class="form-error">{{ error }}</p>
+
+        <input type="submit" value="Login">
+        
+        <input type="reset" value="Clear">
+
+        <p style="color: white;"> Don't have an account? <a href="{{ url_for('auth.cadastro') }}">Sign up</a></p>
+    </form>
+</body>
+</html>
